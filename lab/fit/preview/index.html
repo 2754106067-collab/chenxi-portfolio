@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#173F35" />
+  <title>薄肌俱乐部 · 本地预览</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #e0ede4;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    #phone {
+      width: min(100vw, 490px, max(320px, 64vh));
+      margin: 0 auto;
+      height: max(540px, 100vh);
+      height: max(540px, 100dvh);
+      --inset-top: env(safe-area-inset-top, 0px);
+      --inset-bottom: env(safe-area-inset-bottom, 0px);
+      overflow: hidden;
+      background: #f7f1e3;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    @media (max-height: 539px) {
+      #phone { transform-origin: top center; transform: scale(var(--scale, 1)); }
+      body { overflow: hidden; }
+    }
+    #err {
+      position: fixed;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      display: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(120, 20, 20, 0.92);
+      color: #fff;
+      font: 12px/1.5 ui-monospace, monospace;
+      white-space: pre-wrap;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="phone">
+    <canvas id="game" aria-label="薄肌俱乐部健身三消游戏"></canvas>
+  </div>
+  <div id="err"></div>
+  <div id="debug" style="display:none;position:fixed;top:0;left:0;z-index:20;background:#000;color:#0f0;font:12px/1.4 ui-monospace,monospace;padding:6px;white-space:pre;"></div>
+
+  <script src="../js/namespace.js?v=9"></script>
+  <script src="../js/data/actions.js?v=9"></script>
+  <script src="../js/data/levels.js?v=9"></script>
+  <script src="../js/game/board.js?v=9"></script>
+  <script src="../js/game/session.js?v=9"></script>
+  <script src="../js/platform.js?v=9"></script>
+  <script src="../js/ui/draw.js?v=9"></script>
+  <script src="../js/ui/audio.js?v=9"></script>
+  <script src="../js/ui/body.js?v=9"></script>
+  <script src="../js/ui/sin.js?v=11"></script>
+  <script src="../js/ui/workout.js?v=11"></script>
+  <script src="../js/ui/tile.js?v=9"></script>
+  <script src="../js/scenes/home.js?v=9"></script>
+  <script src="../js/scenes/select.js?v=9"></script>
+  <script src="../js/scenes/level.js?v=11"></script>
+  <script src="../js/scenes/result.js?v=9"></script>
+  <script src="../js/app.js?v=9"></script>
+  <script>
+    (function () {
+      window.onerror = function (msg, src, line, col) {
+        var el = document.getElementById("err");
+        el.style.display = "block";
+        el.textContent = "JS error: " + msg + "\n" + src + ":" + line + ":" + col;
+      };
+      var params = new URLSearchParams(location.search);
+      if (params.get("fresh") === "1") {
+        try { localStorage.removeItem("fitgame.progress.v1"); } catch (e) {}
+      }
+      function fitShortScreen() {
+        document.getElementById("phone").style.setProperty("--scale", String(Math.min(1, window.innerHeight/540)));
+      }
+      fitShortScreen();
+      window.addEventListener("resize", fitShortScreen);
+      FitGame.start({ levelId: params.get("level") || null });
+      if (params.get("debug") === "1") {
+        setTimeout(function () {
+          var c = document.getElementById("game");
+          var phone = document.getElementById("phone");
+          var el = document.getElementById("debug");
+          el.style.display = "block";
+          el.textContent = [
+            "inner=" + window.innerWidth + "x" + window.innerHeight,
+            "app=" + FitGame.app.W + "x" + FitGame.app.H,
+            "canvas=" + c.width + "x" + c.height,
+            "client=" + c.clientWidth + "x" + c.clientHeight,
+            "phone=" + phone.getBoundingClientRect().width + "x" + phone.getBoundingClientRect().height,
+            "dpr=" + window.devicePixelRatio
+          ].join(String.fromCharCode(10));
+        }, 600);
+      }
+    })();
+  </script>
+<script>
+window.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape' && window.parent !== window) window.parent.postMessage('exit-portfolio-demo', '*');
+});
+</script>
+</body>
+</html>

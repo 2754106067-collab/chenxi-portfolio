@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蒲晨溪 Chenxi Pu — 影视作品</title>
+<meta name="description" content="蒲晨溪的影视作品集，收录 AI 创作与实拍作品，涵盖剧本、视频生成、摄影和剪辑。">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<meta name="robots" content="noindex, noarchive">
+<meta property="og:title" content="蒲晨溪 · AI 产品与影像作品集">
+<meta property="og:description" content="从影像创作出发，探索 AI 产品。浏览我的短片、工具和项目经历。">
+<meta property="og:image" content="https://2754106067-collab.github.io/chenxi-portfolio/posters/tiesuo.jpg">
+</head>
+<body id="top">
+<header class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 50 40" width="46" height="38" fill="none" stroke="currentColor" stroke-width="3.3" aria-hidden="true"><path d="M35 12a16 16 0 1 0-2 19M22 37V4h12a10 10 0 0 1 0 20H22"/></svg><span>蒲晨溪<small>CHENXI PU</small></span></a>
+<nav class="mainNav" aria-label="作品集导航"><a href="index.html" aria-current="page">影视作品</a><a href="tools.html">AI 工具尝试</a></nav>
+<a id="about" href="about.html">关于我 <span aria-hidden="true">↗</span></a>
+</header>
+<main class="wrap" id="films">
+<div class="mast">
+<h1>影视作品</h1>
+<nav class="categories" aria-label="按创作方式选择作品">
+<a href="#ai" aria-current="page">AI 创作 <sup></sup></a>
+<a href="#live">实拍 <sup></sup></a>
+</nav>
+<div class="views" role="group" aria-label="浏览方式">
+<button aria-label="网格视图" title="网格视图" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg></button>
+<button aria-label="列表视图" title="列表视图" aria-pressed="false"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2"><path d="M1 3h18M1 10h18M1 17h18"/></svg></button>
+</div></div>
+<section id="ai-films" aria-label="AI 创作"><div class="gallery"></div></section>
+<section id="live-films" aria-label="实拍" hidden><div class="gallery"></div></section>
+<div class="end"><a id="more" href="#live">浏览实拍作品　→</a></div>
+<noscript>请启用 JavaScript 查看影片和创作分工。</noscript>
+</main>
+<footer class="wrap"><span>蒲晨溪　·　湖南师范大学　网络与新媒体　2027 届</span><a href="#top">返回顶部 ↑</a></footer>
+<dialog id="viewer" aria-labelledby="filmTitle">
+<div class="viewerTop"><div><h2 id="filmTitle"></h2><span id="filmRole"></span></div><button class="close" aria-label="关闭播放器">×</button></div>
+<div id="screen"></div><div class="info"><p id="description"></p>
+<div class="paging"><span id="position"></span><button id="prev" aria-label="同组上一部">←</button><button id="next" aria-label="同组下一部">→</button></div></div>
+</dialog>
+</body></html>

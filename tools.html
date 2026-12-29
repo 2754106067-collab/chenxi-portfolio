@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蒲晨溪 Chenxi Pu — AI 工具尝试</title>
+<meta name="description" content="蒲晨溪的 AI 工具尝试，包含 ML-SHARP 启动台、考研政治时间轴背诵图谱和健身三消游戏《薄肌俱乐部》。">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
+<script defer src="tools.js"></script>
+<script defer src="landscape.js"></script>
+<meta name="robots" content="noindex, noarchive">
+<meta property="og:title" content="蒲晨溪 · AI 产品与影像作品集">
+<meta property="og:description" content="从影像创作出发，探索 AI 产品。浏览我的短片、工具和项目经历。">
+<meta property="og:image" content="https://2754106067-collab.github.io/chenxi-portfolio/posters/tiesuo.jpg">
+</head>
+<body id="top">
+<header class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 50 40" width="46" height="38" fill="none" stroke="currentColor" stroke-width="3.3" aria-hidden="true"><path d="M35 12a16 16 0 1 0-2 19M22 37V4h12a10 10 0 0 1 0 20H22"/></svg><span>蒲晨溪<small>CHENXI PU</small></span></a>
+<nav class="mainNav" aria-label="作品集导航"><a href="index.html">影视作品</a><a href="tools.html" aria-current="page">AI 工具尝试</a></nav>
+<a id="about" href="about.html">关于我 <span aria-hidden="true">↗</span></a>
+</header>
+<main class="wrap tools">
+<div class="mast"><h1>AI 工具尝试</h1></div>
+<div class="projects">
+<section id="sharp">
+<span class="art"><img src="posters/sharp.jpg" alt="" width="1500" height="750"></span>
+<div class="projectLabel"><h2>ML-SHARP 启动台</h2><span>空间影像</span></div>
+<p id="sharp-desc">一张照片，能换个机位看吗？我把 3DGS 命令做成图形界面，选图后一键生成，方便反复比较。</p>
+<button class="action" id="workflow" aria-haspopup="dialog" aria-label="查看启动台 · ML-SHARP 启动台" aria-describedby="sharp-desc">查看启动台 <span aria-hidden="true">↗</span></button>
+</section>
+<section id="history">
+<span class="art"><img src="posters/history.jpg" alt="" width="1500" height="750"></span>
+<div class="projectLabel"><h2>考研政治时间图谱</h2><span>学习工具</span></div>
+<p id="history-desc">考研时，我想少翻几次书，多背几遍。我把 114 个节点串成时间轴，背诵时只露出日期和标题，想好答案再展开核对。</p>
+<button class="action demo" data-src="lab/timeline/index.html" data-title="考研政治时间图谱" aria-haspopup="dialog" aria-label="体验图谱 · 考研政治时间图谱" aria-describedby="history-desc">体验图谱 <span aria-hidden="true">↗</span></button>
+</section>
+<section id="fit">
+<span class="art"><img src="posters/fit.jpg" alt="" width="1500" height="750"></span>
+<div class="projectLabel"><h2>薄肌俱乐部</h2><span>健身三消</span></div>
+<p id="fit-desc">我以女朋友为原型设计了主角 Sin，把健身融入三消计分。每连起三个同色动作，Sin 就跟着练一组。</p>
+<button class="action demo" data-src="lab/fit/preview/index.html" data-title="薄肌俱乐部" aria-haspopup="dialog" aria-label="试玩游戏 · 薄肌俱乐部" aria-describedby="fit-desc">试玩游戏 <span aria-hidden="true">↗</span></button>
+</section>
+</div>
+</main>
+<footer class="wrap"><a href="index.html">← 影视作品</a><a href="#top">返回顶部 ↑</a></footer>
+<dialog id="trial" aria-labelledby="trialTitle">
+<div class="viewerTop"><h2 id="trialTitle"></h2><button class="close" aria-label="关闭试用">×</button></div>
+<div id="trialBody"></div>
+</dialog>
+<dialog id="launcher" aria-labelledby="launchTitle">
+<div class="viewerTop"><h2 id="launchTitle">ML-SHARP 启动台</h2><button class="close" aria-label="关闭启动台流程">×</button></div>
+<div class="inside">
+<div class="modes" role="group" aria-label="查看启动台与空间示意">
+<button aria-pressed="true" aria-controls="process">启动台流程</button>
+<button aria-pressed="false" aria-controls="space">空间体验</button>
+</div>
+<div id="process">
+<p>我用 Codex 给 Apple SHARP 做了 macOS 图形界面。下图按源码还原，实际生成在 Mac 本地完成。</p>
+<div class="mac" aria-label="启动台界面示意">
+<div class="titlebar"><i></i><i></i><i></i><b>ML-SHARP　图片转 PLY</b></div>
+<div class="fields">
+<div><span>图片</span><code>stage.jpg</code><b>选择图片</b></div>
+<div><span>导出位置</span><code>ML-Sharp Exports</code><b>选择文件夹</b></div>
+<div><span>Unity 项目（可选）</span><code>Stage</code><b>选择项目</b></div>
+<div class="steps"><b>生成 PLY</b><b>在 Finder 中显示结果</b><b>复制到 Unity 并打开</b></div>
+</div></div>
+<p class="note">启动台记住导出路径，每次生成单独存档。我可以在 Finder 里找到 .ply 文件，也可以直接复制到 Unity 项目。</p>
+</div>
+<div id="space" hidden>
+<p>拍《咏结·同心》时，远看是队形，近看是指间的红绳。3DGS 让我想到，观众可以自己换个视角。再往前一步，我希望用 4DGS 让人暂停表演，换个位置再继续看。</p>
+<div class="viewer">
+<canvas id="scene" width="1200" height="700" aria-label="山谷与落日的空间示意。可用下方滑杆调整视角和时间。"></canvas>
+<div class="over"><span>空间与时间</span><button id="resetScene">复位 ↺</button></div>
+<div class="sliders">
+<label>视角<input id="angle" type="range" min="-100" max="100" value="0" aria-label="左右移动视角"></label>
+<label>时间<input id="moment" type="range" min="0" max="100" value="45" aria-label="改变日落时刻"></label>
+</div></div>
+<p class="caption">拖动画面换个角度，移动时间滑杆看日落。此处为交互示意，非模型生成结果。</p>
+</div>
+<div class="refs"><a href="https://github.com/2754106067-collab/Apple-ml-sharp-MacOs" target="_blank" rel="noopener noreferrer">项目仓库 ↗</a><a href="https://apple-aiml-research.github.io/ml-sharp/" target="_blank" rel="noopener noreferrer">Apple SHARP ↗</a><a href="https://guanjunwu.github.io/4dgs/" target="_blank" rel="noopener noreferrer">4DGS 研究 ↗</a></div>
+</div></dialog>
+</body></html>
